@@ -1,161 +1,152 @@
-<!DOCTYPE html>  <!-- This is to let the browser know thta this is an HTML page-->
+<!DOCTYPE html>  <!-- This is to let the browser know that this is an HTML page-->
 
 <!-- every html page has an html tag where we place all of our codes. -->
 
 <html lang="en">
-    <!-- 
-    wihtin the html 
-       . head for meta data 
-       .body for our codes  
-           .header
-           .main
-           .footer
-
-
+    <!--
+    within the html
+       . head for meta data
+       . body for our codes
+           .nav     (top bar)
+           .aside   (the side panel)
+           .main    (the middle part)
     -->
 
     <head>
-        <!-- what goe here is the meta data and what shows up on the browser-->
-         <title> Et Appartment main page</title>
-         <meta charset="UTF-8">
-         <link rel="stylesheet" href="mainpage.css">
-
+        <!-- what goes here is the meta data and what shows up on the browser-->
+        <title>Et Appartment main page</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="mainpage.css">
     </head>
 
     <body>
         <!-- this is where our page contents live at -->
-         <div>
-            <!-- when we just need a plain empty box with no special meaning, just so we can grab it with CSS and style it however we want.-->
-             <!--A <div> is just an empty box with no meaning — you give i -->
-         </div>
 
-         <!-- use <aside> tag to tell the browser that ayy  use this for the side of the page, or the side of main  -->
-         
+        <!-- a <div> is just a plain empty box with no special meaning. We give it a class
+             so CSS can grab it and style it however we want. These three are the floating
+             background blobs (purely decoration). -->
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
 
-            
-
-
-         </aside>
-
-         <!-- TML actually has a special tag for navigation bars-->
-
-         <nav class="navbar">
+        <!-- HTML actually has a special tag for navigation bars-->
+        <nav class="navbar">
             <!-- use button to click the side bar -->
-            <button>☰</button>
-            <p>Et Appartment </p>
+            <button class="hamburger">☰</button>
+            <p>Et Appartment</p>
             <p>Mailroom Staff</p>
-         </nav>
+        </nav>
 
-         <div class="page-container">
-                    <aside class ="sidebar">
+        <div class="page-container">
 
-                            <!-- here to the side , we need an circle with initial within it -->
-                            <div> JD </div>
-                            <div>
-                                <h3> User name </h3>
-                                <p>Leasing staff member </p>
+            <!-- use <aside> to tell the browser: this is the side of the page, next to main -->
+            <aside class="sidebar">
+
+                <!-- here to the side, we need a circle with initials within it -->
+                <div class="profile">
+                    <div class="avatar">JD</div>
+                    <div>
+                        <h3>User name</h3>
+                        <p>Leasing staff member</p>
+                    </div>
+                </div>
+
+                <!-- then we need a div for user infos -->
+                <div>
+                    <h5>MY INFORMATION</h5>
+                    <form action="/UpdateInfo" method="POST">
+                        <input type="text" placeholder="First name"/>
+                        <input type="text" placeholder="Last name"/>
+                        <input type="text" placeholder="User name"/>
+                        <input type="email" placeholder="Email address"/>
+                        <input type="password" placeholder="Password"/>
+                        <button class="btn-update">Update info</button>
+                    </form>
+
+                    <form action="/Logout" method="POST" class="logout-form">
+                        <button class="btn-logout">LOG OUT</button>
+                    </form>
+                </div>
+            </aside>
+
+            <main class="main-content">
+
+                <div>
+                    <p class="greeting-label">GOOD MORNING</p>
+                    <h1 class="greeting-name">JOHN DOE</h1>
+                </div>
+
+                <!-- 3 divs to represent the 3 boxes that show our data and their numbers -->
+                <div class="statrow">
+                    <div>
+                        <h2>int</h2>
+                        <p>PENDING Packages</p>
+                    </div>
+                    <div>
+                        <h2>int</h2>
+                        <p>UNKNOWN Packages</p>
+                    </div>
+                    <div>
+                        <h2>int</h2>
+                        <p>THIS MONTH Packages</p>
+                    </div>
+                </div>
+
+                <!-- now we define the 4 major options -->
+                <div>
+                    <p class="section-label">Quick Actions</p>
+
+                    <div class="cards-grid">
+
+                        <!-- the <a> owns the click and the destination; the <div class="card"> owns the look -->
+                        <a href="AddPackage.html">
+                            <div class="card">
+                                <p>📦</p>
+                                <h2>ADD Package</h2>
+                                <p>Register a new delivery</p>
                             </div>
-                            <!-- then we need a div for user infos -->
-                            <div>
-                                <h5> MY INFORMATION </h5>
-                                <form action='/Update Info' method="POST">
-                                    <input type="text" placeholder="First name "/>
-                                    <input type="text" placeholder="Last name "/>
-                                    <input type="text" placeholder="user name "/>
-                                    <input type="email" placeholder="Email adress"/>
-                                    <input type="password" placeholder="password"/>
-                                    <button>Update info</button>
-                                </form>
+                        </a>
 
-                                <form action='/Log out' method ="POST">
-                                    <button>LOG OUT</button>
-                                </form>
+                        <a href="HandlePickup.html">
+                            <div class="card">
+                                <p>✅</p>
+                                <h2>Handle pickup</h2>
+                                <p>Mark as picked up</p>
                             </div>
-                    </aside>
+                        </a>
 
-                    <main class="main-content">
-
-
-                            <div>
-                                <P>GOOD MORNING</P>
-                                <h1> JOHN DOE</h1>
-
+                        <a href="ViewResident.html">
+                            <div class="card">
+                                <p>👤</p>
+                                <h2>View Resident</h2>
+                                <p>Search package history</p>
                             </div>
+                        </a>
 
-                            <!-- 3 divs  to represent the 3 rwos that shows our datas and their numbers  -->
-                            <div class="statrow">
-
-                                <div> 
-                                    <h2>int </h2>
-                                    <p>PENDING</p>
-                                </div>
-                                <div>
-                                    <h2>int</h2>
-                                    <p>UNKNOWN</p>
-                                </div>
-
-                                <div>
-                                    <h2>int </h2>
-                                    <p>THIS MONTH</p>
-
-                                </div>
+                        <a href="ViewPackage.html">
+                            <div class="card">
+                                <p>📋</p>
+                                <h2>View Packages</h2>
+                                <p>Browse all packages</p>
                             </div>
-                            
-                            <!-- now we define containers or boxed of each 4 major options -->
-                            <div >
-                                <p>Quick Actions</p>
+                        </a>
 
-                                <div class="cards-grid">
+                    </div>
+                </div>
+            </main>
+        </div>
 
-                                        <!-- make them cliclable each -->
-                                
-                                <a href="AddPackage.html">
-                                    <div>
-                                        <p>📦</p>
-                                        <h2>ADD Package</h2>
-                                        <p>Register a new delivery</p>
-                                    </div>
-                                </a>
+        <!-- JAVASCRIPT: runs in the browser when the page loads.
+             Goal: when the hamburger button is clicked, add or remove the class "open" on the sidebar.
+             The CSS does the rest: .sidebar.open slides the panel in. -->
+        <script>
+            const hamburger = document.querySelector('.hamburger');   // find the button
+            const sidebar = document.querySelector('.sidebar');       // find the sidebar
 
-                                <a href="HandlePickup.html">
-                                    <div>
-                                        <p>✅</p>
-                                        <h2>Handle pickup</h2>
-                                        <p>Mark as picked up</p>
-                                    </div>
-                                </a>
+            hamburger.addEventListener('click', function () {         // when the button is clicked...
+                sidebar.classList.toggle('open');                     // ...add "open" if missing, remove it if there
+            });
+        </script>
 
-                                <a href="ViewResident.html">
-                                    <div>
-                                        <p>👤</p>
-                                        <h2>View Resident </h2>
-                                        <p>Search package history</p>
-                                    </div>
-
-                                </a>
-                                <a href="ViewPackage.html">
-
-                                    <div>
-                                        <p>📋</p>
-                                        <h2>View Packages</h2>
-                                        <p>Browse all packages</p>
-
-                                    </div>
-
-
-                                </a>
-
-
-                               </div>
-
-                                
-                                
-                            </div>
-                    </main>
-            </div>
-
-        
     </body>
-
-
 </html>

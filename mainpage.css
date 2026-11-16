@@ -1,57 +1,251 @@
-
 body {
     background-color: #0c0a1e;
     font-family: Arial;
     margin: 0;
     padding: 0;
     color: white;
+    overflow-x: hidden;   /* the blobs stick out past the edges; this hides the sideways scrollbar they would cause */
 }
 
+/* ---------- BACKGROUND BLOBS (decoration) ---------- */
+.blob {
+    position: fixed;          /* out of normal flow, pinned to the window, so they never push content around */
+    border-radius: 50%;       /* 50% turns a square into a circle */
+    filter: blur(60px);       /* softens the edges so they glow instead of looking like flat circles */
+    opacity: 0.35;            /* see-through */
+    z-index: 0;               /* z-index = stacking order. 0 = at the back, behind the content */
+    animation: float 8s ease-in-out infinite;   /* run the "float" animation forever */
+}
+.blob1 { width: 300px; height: 300px; background: #6a3fbf; top: -80px;  left: -60px; }
+.blob2 { width: 250px; height: 250px; background: #d63c86; top: 200px;  right: -60px; animation-delay: 2s; }
+.blob3 { width: 220px; height: 220px; background: #4b3fd6; bottom: -60px; left: 35%;  animation-delay: 4s; }
+
+/* an animation is a list of steps: where the blob is at 0%, 50%, and 100% of the time */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-25px); }
+}
+
+/* ---------- NAVBAR ---------- */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 52px;
-    padding: 0 40 ; /* padding has two values , the topn to bottom and  and left to  right, for breating spaces. */
+    padding: 0 20px; /* padding has two values, the top to bottom and left to right, for breathing space. */
+    position: relative;   /* position + z-index lets this sit ABOVE the blobs */
+    z-index: 20;          /* higher than the sidebar (10), so the hamburger stays visible and clickable when the sidebar is open */
+}
 
+.navbar p {
+    margin: 0;            /* removes the default space around the title and "Mailroom Staff" */
+    font-size: 14px;
+}
+
+.hamburger {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    padding: 4px 12px;
+    cursor: pointer;      /* the mouse turns into a pointing hand over it */
 }
 
 .page-container {
-
-    display:flex;
-
-}
-
-.sidebar
-{
-    /* we want the side bar to be to the left of the page */ 
-    /* use width */
-    width: 240px;  
-
-}
-
-.main-content
-{
-    flex:1
-}
-
-.statrow
-{
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20;
+    position: relative;
+    z-index: 1;           /* above the blobs (0), below the navbar and sidebar */
 }
 
-.cards-grid
-{
+.main-content {
+    flex: 1;              /* takes all the width left in the page-container row */
+    padding: 20px;        /* space INSIDE main-content, on all four sides */
+    max-width: 1000px;    /* stops the content from stretching across a huge screen */
+    margin: 0 auto;       /* auto left and right = centered */
+}
+
+/* ---------- GREETING ---------- */
+.greeting-label {
+    font-size: 12px;      /* smaller text */
+    letter-spacing: 1px;  /* a little space between letters */
+    color: #b9b4d0;       /* muted grey-purple */
+    margin: 0;            /* removes the default space around it */
+}
+
+.greeting-name {
+    font-size: 24px;      /* smaller than the default for an h1 */
+    margin: 4px 0 16px;   /* 4px above, 16px below */
+}
+
+/* FLEXBOX NOTES
+   display: flex  → turns the PARENT into a flex container.
+                    Its children line up in a row (left to right) instead of stacking.
+*/
+
+/* ---------- STAT ROW ---------- */
+/* PARENT: decides the LAYOUT of the three stat boxes */
+.statrow {
+    display: flex;                   /* turns this into a flex container: children sit side by side */
+    flex-direction: row;             /* main axis = left to right (this is the default) */
+    justify-content: space-between;  /* spacing along the main axis (little effect here, since flex: 1 fills the row) */
+    align-items: center;             /* position along the cross axis: centered top to bottom */
+    gap: 16px;                       /* empty space between the boxes, set by the parent */
+    padding: 0;                      /* inside the parent: 0 on all sides. .main-content already adds the side spacing */
+    text-align: center;              /* to center the text within the middle */
+}
+
+.statrow h2 {
+    color: #c9a8ff;    /* the number: soft purple */
+    font-size: 22px;   /* was the browser default of about 24px */
+    margin: 0;         /* removes the default space above and below */
+}
+
+.statrow p {
+    color: #b9b4d0;    /* the label: muted grey-purple */
+    font-size: 12px;   /* smaller, like a caption */
+    margin: 4px 0 0;   /* 4px above, none on the sides or below */
+}
+
+/* CHILDREN: each of the three boxes decides its own LOOK */
+.statrow div {
+    background: rgba(255,255,255,0.07);       /* faint see-through white, so the dark page shows through */
+    border: 1px solid rgba(255,255,255,0.15); /* thin, soft outline */
+    border-radius: 12px;                      /* rounded corners */
+    padding: 16px;                            /* space INSIDE each box, around its text */
+    flex: 1;                                  /* each box grows to take an equal share of the row */
+}
+
+/* ---------- QUICK ACTIONS ---------- */
+.section-label {
+    font-size: 12px;      /* small, like a caption */
+    color: #b9b4d0;       /* muted grey-purple */
+    margin: 16px 0 8px;   /* 16px above, 8px below, so it sits closer to the cards it labels */
+}
+
+/* PARENT: arranges the four cards in a 2x2 grid */
+.cards-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;   /* two columns, each taking an equal share (1fr = one fraction) */
+    gap: 10px;                        /* space between the cards */
 }
 
+.cards-grid a {
+    text-decoration: none;   /* removes the underline from the whole card */
+}
+
+.cards-grid h2 {
+    color: #c9a8ff;     /* the title: soft purple */
+    font-size: 16px;    /* was the browser default of about 24px */
+    margin: 6px 0 4px;  /* h2 has big default margins that make the card tall: top, sides, bottom */
+}
+
+.cards-grid p {
+    color: #b9b4d0;     /* the description: muted grey-purple */
+    font-size: 13px;
+    margin: 0;          /* removes the default paragraph margins */
+}
+
+/* CHILDREN: each box decides its own LOOK */
+.card {
+    background: rgba(255,255,255,0.07);       /* faint see-through white, so the dark page shows through */
+    border: 1px solid rgba(255,255,255,0.15); /* thin, soft outline */
+    border-radius: 12px;                      /* rounded corners */
+    padding: 14px;                            /* space INSIDE each box, around its text */
+    transition: transform 0.2s, background 0.2s;   /* animate the hover change smoothly instead of snapping */
+}
+
+.card:hover {
+    transform: translateY(-3px);              /* lift the card up 3px (negative Y = up) */
+    background: rgba(255,255,255,0.12);       /* a little brighter */
+}
+
+.card p:first-child {
+    font-size: 22px;     /* the first <p> in each card is the icon: bigger, while the description stays 13px */
+    margin-bottom: 4px;  /* a little space between the icon and the title */
+}
+
+/* ---------- SIDEBAR ---------- */
 .sidebar {
+    position: fixed;             /* out of normal flow: no longer pushes main-content over */
+    top: 0;                      /* pinned to the top of the window */
+    left: 0;                     /* pinned to the left of the window */
+    height: 100%;                /* full height of the window */
     width: 240px;
-    transform: translateX(-240px);
-    transition: 0.3s;
+    box-sizing: border-box;      /* makes padding count INSIDE the 240px, so the width stays exactly 240 */
+    padding: 70px 20px 20px;     /* top 70px leaves room for the hamburger button above; then 20px sides and bottom */
+    background: #14102b;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    overflow-y: auto;            /* if the content is taller than the window, the sidebar scrolls */
+    transform: translateX(-240px);   /* slid fully off-screen to the left, so it's hidden */
+    transition: 0.3s;            /* animate any change over 0.3 seconds, which is the slide */
+    z-index: 10;                 /* above everything else on the page */
+}
+
+/* two classes together, no space: ".sidebar" that ALSO has "open".
+   JavaScript adds the class "open" when you click the hamburger. */
+.sidebar.open {
+    transform: translateX(0);    /* slide back to its normal spot, so it appears */
+}
+
+.profile {
+    display: flex;               /* circle on the left, name on the right */
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;          /* a square with 50% rounded corners = a circle */
+    background: #4b3fd6;
+    display: flex;               /* flex again, just to center the initials inside the circle */
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.sidebar h3 { margin: 0; font-size: 14px; }
+.sidebar .profile p { margin: 2px 0 0; font-size: 12px; color: #b9b4d0; }
+
+.sidebar h5 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #b9b4d0;
+    margin: 0 0 10px;
+}
+
+.sidebar input {
+    display: block;              /* one input per line */
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    color: white;
+}
+
+.btn-update {
+    width: 100%;
+    padding: 9px;
+    background: #6a3fbf;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-form { margin-top: 20px; }
+
+.btn-logout {
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    color: #f2a3c6;
+    border: 1px solid #d63c86;
+    border-radius: 6px;
+    cursor: pointer;
 }
