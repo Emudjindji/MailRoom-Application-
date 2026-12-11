@@ -1,0 +1,143 @@
+
+<!--- this will tell the browser to expect a html file or page --->
+
+<!doctype html>
+
+<html lang="en">  
+
+<!--- every html page has a head, body and then footer, including div to classify selctions and other stuff -->
+
+    <head>
+        <!--- the head includes our links files , and the title that show up in the browser or the page name on the broswer bar
+         including other metadata about the page -->
+
+          <meta charset="UTF-8">
+          <title>Etienne Appartment Add Package </title>  <!-- this will show up on the browser page like this -->
+          
+
+    </head>
+
+    <body>
+        <!--- this is for the top of the page words back, Add package , and Mailroom staff -->
+        <!--- create a nav box  to naviagte back to min page and top contents  -->
+        <nav>
+            <a href="mainpage.html">
+                <p>Back</p>
+            </a>
+            <p>Add Package</p>
+            <p>MailRoom staff</p>
+        </nav>
+
+        <!--- use Main tag to center our main contents.--->
+        <main class="main-content">
+
+            <!--- the first 2 phrases -->
+            <div>
+                <p>Incoming Mail</p>
+                <p>Add a new package</p>
+            </div>
+
+            <!---this is for inputing the package info  -->
+            <div class="PackageInfo">
+                <!-- create a form for our menu-->
+                <form action="/AddPackage" method="POST" enctype="multipart/form-data">
+                    <!--- first div inside from is for the left slide -->
+                    <div class="leftside">
+                        <p>staff members </p>
+
+                        <!-- the first form -->
+                        <div>
+
+                            <label for="staff-member">staff member :</label>
+                            <select id="staff-member" name="staff-member">
+                                <option value="staff-member">staff member</option>
+                            </select>
+
+                        </div>
+
+                        <!-- the seond form -->
+
+                        <p>Resident</p>
+                        <div class="Resident">
+                            <label for="Resident">Resident :</label>
+                            <select id="Resident" name="Resident">
+                                <option value="Resident">Resident</option>
+                            </select>
+                        </div>
+
+                        <p>Delivery Service</p>
+                        <div class="deliveryservice">
+                            <label for="deliveryservice">Delivery Service :</label>
+                            <select id="deliveryservice" name="delivery-service">
+                                <option value="USPS">USPS</option>
+                            </select>
+                        </div>
+
+                        <p>Deliver name</p>
+                        <div class="Deliver-name">
+                            <input type="text" name="deliverer-name" placeholder="Deliver Name"/>
+                        </div>
+
+                        <p>Package ID</p>
+                        <div class ="Package-id">
+                            <input type="text" name="package-id" placeholder = "Package ID"/>
+                        </div>
+
+                    </div>  <!-- this div will close the the first left sife of the box within the form -->
+
+                    <div class="rightside">
+
+                        <div id="photosubmit">
+                            <input type="file" id="photoupload" name="photo" accept="image/*" required>
+                               
+                        </div>
+
+                        
+                    </div>
+
+                    <!-- the summary box: only shows information, it is not a field so it has no name -->
+                    <div class="summary">
+                        <h3>Summary</h3>
+ 
+                        <!-- each row = a label on the left and a value on the right -->
+                        <div class="summary-row">
+                            <span>Resident</span>
+                            <span id="summary-resident">Etienne</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Carrier</span>
+                            <span id="summary-carrier">UPS</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Package ID</span>
+                            <span id="summary-package-id">1Z999AA1</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Logged by</span>
+                            <span id="summary-staff">John Doe</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Received</span>
+                            <span id="summary-time">Today, 8:45 PM</span>
+                        </div>
+                    </div>
+
+                    <!-- the one Submit button: it sends every field that has a name to /AddPackage -->
+                    <button type="submit">Submit to notify the resident</button>
+
+
+
+
+                </form>
+            </div>
+
+        </main>
+
+
+    </body>
+
+</html>
